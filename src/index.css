@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-burgundy: #650018;
+  --color-romantic: #A20D32;
+  --color-rosegold: #B76E79;
+  --color-champagne: #E8C99B;
+  --color-ivory: #FFF8F3;
+  --color-ink: #2D0912;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF8F3;
+    color: #2D0912;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Luxury Animation Keyframes (Compositor-only transform & opacity) */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 45px), 108vh, 0) rotate(320deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.1);
+  }
+  32% {
+    transform: scale(1);
+  }
+  48% {
+    transform: scale(1.07);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flickerFlame {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) translateY(0);
+    opacity: 0.95;
+  }
+  35% {
+    transform: scaleY(1.08) scaleX(0.92) translateY(-1px);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.94) scaleX(1.05) translateY(0.5px);
+    opacity: 0.88;
+  }
+}
+
+@keyframes scrollCue {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.animate-petal {
+  animation: floatPetal var(--petal-duration, 11s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-heartbeat {
+  animation: gentleHeartbeat 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-candle-flame {
+  animation: flickerFlame 1.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2s ease-in-out infinite;
+}
+
+/* 3D Card Flip Utilities for 20 Reasons */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Safe mobile bottom spacing */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-heartbeat,
+  .animate-candle-flame,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

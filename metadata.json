@@ -1,0 +1,6 @@
+{
+  "name": "Adil & Sehrish — Our First Anniversary",
+  "description": "A romantic interactive digital keepsake celebrating Adil and Sehrish's first wedding anniversary on 01 December 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
